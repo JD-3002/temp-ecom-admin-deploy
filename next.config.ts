@@ -3,18 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+
   typescript: {
     ignoreBuildErrors: false,
   },
-  webpack: (config) => {
-    if (config.name === "server")
-      config.optimization.concatenateModules = false;
 
-    return config;
-  },
   images: {
     remotePatterns: [
       {
